@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Vibe | Callisto</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body data-barba="wrapper">
+  
+  <div class="custom-cursor"></div>
+  <div class="custom-cursor-follower"></div>
+  <div class="fixed inset-0 z-[9999] pointer-events-none opacity-[0.03] mix-blend-overlay noise-bg"></div>
+
+  <nav class="fixed top-0 w-full z-50 transition-transform duration-300 glass-nav py-4">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <a href="/index.html" class="text-2xl font-serif font-bold text-amber-500 tracking-wider">Callisto</a>
+      <ul class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-medium">
+        <li><a href="/index.html" class="hover:text-amber-500 transition-colors">Home</a></li>
+        <li><a href="/vibe.html" class="text-amber-500 transition-colors">The Vibe</a></li>
+        <li><a href="/menu.html" class="hover:text-amber-500 transition-colors">Menu</a></li>
+        <li><a href="/contact.html" class="hover:text-amber-500 transition-colors">Contact</a></li>
+      </ul>
+      <button id="mobile-menu-btn" class="md:hidden text-white/80 hover:text-amber-500 transition-colors p-2 z-50">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 z-[110] bg-zinc-950/98 backdrop-blur-xl flex flex-col items-center justify-center translate-x-full transition-transform duration-500 md:hidden">
+    <button id="mobile-menu-close" class="absolute top-6 right-8 text-white/60 hover:text-amber-500 transition-colors p-2 bg-zinc-900 rounded-full border border-zinc-800">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <ul class="flex flex-col space-y-10 text-xl uppercase tracking-widest font-medium text-center text-white">
+      <li><a href="/index.html" class="hover:text-amber-500 transition-colors">Home</a></li>
+      <li><a href="/vibe.html" class="text-amber-500 transition-colors">The Vibe</a></li>
+      <li><a href="/menu.html" class="hover:text-amber-500 transition-colors">Menu</a></li>
+      <li><a href="/contact.html" class="hover:text-amber-500 transition-colors">Contact</a></li>
+    </ul>
+  </div>
+
+  <main data-barba="container" data-barba-namespace="vibe" class="min-h-screen bg-zinc-950">
+    
+    <!-- Header Spacing -->
+    <div class="pt-32 pb-16 px-6 max-w-7xl mx-auto text-center">
+      <h1 class="text-3xl sm:text-4xl md:text-6xl font-serif text-white mb-4">The Experience</h1>
+      <p class="text-zinc-400 max-w-2xl mx-auto">Two distinct atmospheres, curated to perfection. Choose your setting.</p>
+    </div>
+
+    <!-- Section 1: The Lounge -->
+    <section class="py-20 px-6 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center gap-16">
+        <div class="w-full md:w-1/2 lounge-item">
+          <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?q=80&w=2535&auto=format&fit=crop" alt="The Lounge" class="w-full h-auto object-cover rounded-sm shadow-[0_0_40px_rgba(245,158,11,0.05)]" />
+        </div>
+        <div class="w-full md:w-1/2 lounge-item">
+          <h2 class="text-amber-500 uppercase tracking-widest text-sm mb-4">Indoor Sanctuary</h2>
+          <h3 class="text-3xl sm:text-4xl font-serif text-white mb-6">The Lounge</h3>
+          <p class="text-zinc-300 leading-relaxed mb-8">
+            Immerse yourself in a moody, intimate setting defined by plush velvet seating, warm amber lighting, and the subtle resonance of piano acoustics. Perfect for romantic dinners, deep conversations, and enjoying our curated continental menu.
+          </p>
+          <ul class="space-y-4 text-zinc-400">
+            <li class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+              Velvet & Wood Aesthetics
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+              Live Acoustic Sessions
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+              Intimate Seating
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: SkySail Rooftop -->
+    <section class="relative py-32 px-6 mt-20 overflow-hidden rooftop-section">
+      <!-- Muted Green / Rooftop Background -->
+      <div class="absolute inset-0 z-0 bg-[#0f1710] mix-blend-multiply"></div>
+      
+      <!-- Parallax Image -->
+      <div class="absolute inset-0 z-0 opacity-40">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2670&auto=format&fit=crop" alt="Rooftop Elements" class="w-full h-[120%] object-cover rooftop-bg -top-[10%]" />
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto flex flex-col md:flex-row-reverse items-center gap-16">
+        <div class="w-full md:w-1/2 lounge-item">
+          <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?q=80&w=2671&auto=format&fit=crop" alt="SkySail Rooftop" class="w-full h-[600px] object-cover rounded-sm border border-white/5" />
+        </div>
+        <div class="w-full md:w-1/2 lounge-item">
+          <h2 class="text-[#a3b18a] uppercase tracking-widest text-sm mb-4">Open Air</h2>
+          <h3 class="text-3xl sm:text-4xl font-serif text-white mb-6">SkySail Rooftop</h3>
+          <p class="text-zinc-300 leading-relaxed mb-8">
+            Breathe in the evening air under a canopy of fairy lights. SkySail offers an earthy, open-air experience with traditional floor seating, bamboo accents, and a vibrant atmosphere. The ideal setting for sharing our signature Indian and Kebab platters.
+          </p>
+          <ul class="space-y-4 text-zinc-400">
+            <li class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 bg-[#a3b18a] rounded-full"></span>
+              Breeze & Fairy Lights
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 bg-[#a3b18a] rounded-full"></span>
+              Traditional Floor Seating
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 bg-[#a3b18a] rounded-full"></span>
+              Vibrant, Group-Friendly
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

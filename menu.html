@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curated Flavors | Callisto</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    .menu-leader {
+      border-bottom: 2px dotted rgba(255, 255, 255, 0.2);
+      flex-grow: 1;
+      margin: 0 1rem;
+      position: relative;
+      top: -6px;
+    }
+  </style>
+</head>
+<body data-barba="wrapper">
+  
+  <div class="custom-cursor"></div>
+  <div class="custom-cursor-follower"></div>
+  <div class="fixed inset-0 z-[9999] pointer-events-none opacity-[0.03] mix-blend-overlay noise-bg"></div>
+
+  <nav class="fixed top-0 w-full z-50 transition-transform duration-300 glass-nav py-4">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <a href="/index.html" class="text-2xl font-serif font-bold text-amber-500 tracking-wider hover-target">Callisto</a>
+      <ul class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-medium">
+        <li><a href="/index.html" class="hover:text-amber-500 transition-colors hover-target">Home</a></li>
+        <li><a href="/vibe.html" class="hover:text-amber-500 transition-colors hover-target">The Vibe</a></li>
+        <li><a href="/menu.html" class="text-amber-500 transition-colors hover-target">Menu</a></li>
+        <li><a href="/contact.html" class="hover:text-amber-500 transition-colors hover-target">Contact</a></li>
+      </ul>
+      <button id="mobile-menu-btn" class="md:hidden text-white/80 hover:text-amber-500 transition-colors p-2 z-50">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 z-[110] bg-zinc-950/98 backdrop-blur-xl flex flex-col items-center justify-center translate-x-full transition-transform duration-500 md:hidden">
+    <button id="mobile-menu-close" class="absolute top-6 right-8 text-white/60 hover:text-amber-500 transition-colors p-2 bg-zinc-900 rounded-full border border-zinc-800">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <ul class="flex flex-col space-y-10 text-xl uppercase tracking-widest font-medium text-center text-white">
+      <li><a href="/index.html" class="hover:text-amber-500 transition-colors">Home</a></li>
+      <li><a href="/vibe.html" class="hover:text-amber-500 transition-colors">The Vibe</a></li>
+      <li><a href="/menu.html" class="text-amber-500 transition-colors">Menu</a></li>
+      <li><a href="/contact.html" class="hover:text-amber-500 transition-colors">Contact</a></li>
+    </ul>
+  </div>
+
+  <main data-barba="container" data-barba-namespace="menu" class="min-h-screen bg-zinc-950 pt-32 pb-24 px-6">
+    
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h1 class="text-3xl sm:text-4xl md:text-6xl font-serif text-white mb-4">Curated Flavors</h1>
+        <p class="text-zinc-400">A culinary journey spanning continents, crafted with passion.</p>
+      </div>
+
+      <!-- Menu Tabs -->
+      <div class="flex justify-center border-b border-white/10 mb-12 flex-wrap">
+        <button class="menu-tab hover-target px-6 py-4 text-sm uppercase tracking-widest font-medium border-b-2 border-amber-500 text-amber-500 transition-colors" data-target="tab-indian">
+          Indian & Kebabs
+        </button>
+        <button class="menu-tab hover-target px-6 py-4 text-sm uppercase tracking-widest font-medium border-b-2 border-transparent text-zinc-400 hover:text-amber-500 transition-colors" data-target="tab-continental">
+          Fast Food & Continental
+        </button>
+        <button class="menu-tab hover-target px-6 py-4 text-sm uppercase tracking-widest font-medium border-b-2 border-transparent text-zinc-400 hover:text-amber-500 transition-colors" data-target="tab-setmenu">
+          Set Menus
+        </button>
+      </div>
+
+      <!-- Tab Content: Indian & Kebabs -->
+      <div id="tab-indian" class="menu-content space-y-6">
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">Chicken Boti Kabab <span class="text-xs text-zinc-500 font-sans ml-2">(2 Person)</span></div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">250 tk</div>
+        </div>
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">Tanduri Tikka <span class="text-xs text-zinc-500 font-sans ml-2">(2 Person)</span></div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">240 tk</div>
+        </div>
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">Reshmi Kabab <span class="text-xs text-zinc-500 font-sans ml-2">(2 Person)</span></div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">260 tk</div>
+        </div>
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">Paneer Makhni <span class="text-xs text-zinc-500 font-sans ml-2">(2 Person)</span></div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">360 tk</div>
+        </div>
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">Indian Butter Naan</div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">45 tk</div>
+        </div>
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">Amritsari Kulcha</div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">120 tk</div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Fast Food & Continental -->
+      <div id="tab-continental" class="menu-content space-y-6 hidden">
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">BBQ Sandwich</div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">200 tk</div>
+        </div>
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">Crispy Lollipop <span class="text-xs text-zinc-500 font-sans ml-2">(6 pcs)</span></div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">160 tk</div>
+        </div>
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">Thai Fried Chicken <span class="text-xs text-zinc-500 font-sans ml-2">(8 pcs)</span></div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">350 tk</div>
+        </div>
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">Mushroom Chicken Mixed Pasta</div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">260 tk</div>
+        </div>
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">BBQ Cheesy Chicken Burger</div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">180 tk</div>
+        </div>
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">Sichuan Soup <span class="text-xs text-zinc-500 font-sans ml-2">(3 persons)</span></div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">380 tk</div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Set Menus -->
+      <div id="tab-setmenu" class="menu-content space-y-6 hidden">
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">Set 35 <span class="text-xs text-zinc-500 font-sans ml-2">Potato Wedges, Chicken Wedges, Pop Chicken (8pcs each)</span></div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">250 tk</div>
+        </div>
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">Set 36 <span class="text-xs text-zinc-500 font-sans ml-2">Thai Soup, Wonthon, Tanduri Chicken, Green Salad</span></div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">270 tk</div>
+        </div>
+        <div class="menu-item flex items-end justify-between py-2">
+          <div class="text-lg font-serif text-white">Set 41 <span class="text-xs text-zinc-500 font-sans ml-2">Burger (Beef/Chicken Cheese), Strip Chicken, Coca cola</span></div>
+          <div class="menu-leader"></div>
+          <div class="text-amber-500 font-medium">230 tk</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

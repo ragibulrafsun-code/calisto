@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Callisto | Elevated Dining</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#181613] text-[#F4F0EB] antialiased overflow-x-hidden relative font-sans">
+
+  <!-- Noise Overlay -->
+  <div class="fixed inset-0 z-[100] pointer-events-none opacity-[0.015] mix-blend-overlay noise-bg"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 transition-all duration-300 py-6 px-8 bg-transparent" id="navbar">
+    <div class="max-w-7xl mx-auto flex justify-between items-center relative">
+      <!-- Logo -->
+      <a href="#" class="block z-10">
+        <span class="font-serif text-2xl text-[#D4A373] tracking-wider">Callisto.</span>
+      </a>
+      
+      <!-- Centered Links -->
+      <ul class="hidden md:flex absolute left-1/2 -translate-x-1/2 gap-x-8 text-xs uppercase tracking-[0.2em] font-medium text-[#F4F0EB]">
+        <li><a href="#" class="hover:text-[#D4A373] transition-colors">HOME</a></li>
+        <li><a href="#" class="hover:text-[#D4A373] transition-colors">OUR STORY</a></li>
+        <li><a href="#taste" class="hover:text-[#D4A373] transition-colors">MENU</a></li>
+        <li><a href="#spaces" class="hover:text-[#D4A373] transition-colors">ENVIRONMENTS</a></li>
+        <li><a href="#" class="hover:text-[#D4A373] transition-colors">GALLERY</a></li>
+        <li><a href="#" class="hover:text-[#D4A373] transition-colors">CONTACT</a></li>
+      </ul>
+
+      <!-- Cart Button in Navbar (To keep WhatsApp Cart functionality) -->
+      <button id="fab-cart" class="relative text-[#F4F0EB] hover:text-[#D4A373] transition-colors p-2 z-10 hidden md:block">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span id="cart-badge" class="absolute -top-1 -right-1 bg-[#D4A373] text-[#181613] text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center opacity-0 transition-opacity">0</span>
+      </button>
+
+      <button id="mobile-menu-btn" class="md:hidden text-[#F4F0EB]/80 hover:text-[#D4A373] transition-colors p-2 z-50">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 z-[110] bg-[#181613]/98 backdrop-blur-xl flex flex-col items-center justify-center translate-x-full transition-transform duration-500 md:hidden">
+    <button id="mobile-menu-close" class="absolute top-6 right-8 text-[#F4F0EB]/60 hover:text-[#D4A373] transition-colors p-2 bg-[#2C2922] rounded-full">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <ul class="flex flex-col space-y-8 text-lg uppercase tracking-[0.2em] font-medium text-center text-[#F4F0EB]">
+      <li><a href="#" class="hover:text-[#D4A373] transition-colors">HOME</a></li>
+      <li><a href="#" class="hover:text-[#D4A373] transition-colors">OUR STORY</a></li>
+      <li><a href="#taste" class="hover:text-[#D4A373] transition-colors">MENU</a></li>
+      <li><a href="#spaces" class="hover:text-[#D4A373] transition-colors">ENVIRONMENTS</a></li>
+      <li><a href="#" class="hover:text-[#D4A373] transition-colors">GALLERY</a></li>
+      <li><a href="#" class="hover:text-[#D4A373] transition-colors">CONTACT</a></li>
+    </ul>
+    <!-- Cart button for mobile -->
+    <button id="fab-cart-mobile" onclick="document.getElementById('cart-modal').classList.remove('hidden'); document.body.style.overflow='hidden'; setTimeout(() => { document.getElementById('cart-drawer-content').classList.remove('translate-x-full'); document.getElementById('cart-drawer-content').classList.add('translate-x-0'); }, 10);" class="mt-12 relative text-[#F4F0EB] p-4 bg-[#2C2922] rounded-full border border-[#D4A373]/30">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span id="cart-badge-mobile" class="absolute -top-1 -right-1 bg-[#D4A373] text-[#181613] text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center hidden">!</span>
+    </button>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative w-full h-[100vh] flex flex-col items-center justify-center overflow-hidden">
+    <!-- Video Background (with dark warm gradient overlay) -->
+    <div class="absolute inset-0 z-0">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#181613]/80 via-[#181613]/70 to-[#181613] z-10"></div>
+      <!-- Desktop Video -->
+      <video autoplay loop muted playsinline poster="/assets/download (2).jpg" class="absolute inset-0 w-full h-full object-cover hidden md:block">
+        <source src="/assets/Restaurant_interior_with_202604230333.mp4" type="video/mp4">
+      </video>
+      <!-- Mobile Video -->
+      <video autoplay loop muted playsinline poster="/assets/download (2).jpg" class="absolute inset-0 w-full h-full object-cover block md:hidden">
+        <source src="/assets/mobile_interior_video.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-20 text-center px-6 max-w-4xl mx-auto flex flex-col items-center mt-12">
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif text-[#FDFBF7] mb-6 tracking-tight leading-tight">
+        Elevated Dining<br/>in Rajshahi.
+      </h1>
+      <p class="text-[#F4F0EB] text-sm md:text-base mb-12 max-w-lg mx-auto font-sans tracking-wide opacity-90">
+        Experience a fusion of flavors and unparalleled ambiance in the heart of the city.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-6">
+        <!-- Button 1 -->
+        <button id="reserve-cta" class="px-8 py-4 bg-[#D4A373] text-[#181613] text-sm font-semibold tracking-widest uppercase rounded-full hover:bg-white hover:text-[#181613] transition-colors duration-300 shadow-[0_4px_20px_rgba(212,163,115,0.3)]">
+          Reserve Your Table
+        </button>
+        <!-- Button 2 -->
+        <a href="#taste" class="px-8 py-4 bg-transparent border border-[#D4A373] text-[#D4A373] text-sm font-semibold tracking-widest uppercase rounded-full hover:bg-[#D4A373] hover:text-[#181613] transition-colors duration-300">
+          Explore Our Menu
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discover Our Spaces -->
+  <section id="spaces" class="py-32 px-6 max-w-7xl mx-auto">
+    <div class="text-center mb-20">
+      <h2 class="text-4xl md:text-5xl font-serif text-[#D4A373] tracking-tight">Discover Our Spaces</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <!-- Card 1: The Lounge -->
+      <div class="menu-trigger flex flex-col rounded-[2rem] overflow-hidden bg-[#2C2922] cursor-pointer group shadow-2xl transition-transform duration-500 hover:-translate-y-2" data-menu="indoor">
+        <!-- Image Top Half -->
+        <div class="w-full h-72 md:h-80 overflow-hidden relative">
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10 duration-500"></div>
+          <img src="/assets/download (1).png" alt="The Indoor Lounge" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" />
+        </div>
+        <!-- Content Bottom Half -->
+        <div class="p-10 flex flex-col items-center text-center">
+          <h3 class="text-3xl font-serif text-[#D4A373] mb-4">The Indoor Lounge</h3>
+          <p class="text-[#F4F0EB]/70 font-sans text-sm max-w-xs mb-8">An intimate, luxurious setting designed for perfect indoor moments and fine wine.</p>
+          <button class="px-6 py-3 border border-[#D4A373] text-[#D4A373] uppercase tracking-widest text-xs rounded-full group-hover:bg-[#D4A373] group-hover:text-[#181613] transition-colors duration-300">
+            Discover the Vibe
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: SkySail Rooftop -->
+      <div class="menu-trigger flex flex-col rounded-[2rem] overflow-hidden bg-[#2C2922] cursor-pointer group shadow-2xl transition-transform duration-500 hover:-translate-y-2" data-menu="rooftop">
+        <!-- Image Top Half -->
+        <div class="w-full h-72 md:h-80 overflow-hidden relative">
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10 duration-500"></div>
+          <img src="/assets/download.png" alt="SkySail Rooftop" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" />
+        </div>
+        <!-- Content Bottom Half -->
+        <div class="p-10 flex flex-col items-center text-center">
+          <h3 class="text-3xl font-serif text-[#D4A373] mb-4">SkySail Rooftop</h3>
+          <p class="text-[#F4F0EB]/70 font-sans text-sm max-w-xs mb-8">High-energy beats under the open sky. The perfect backdrop for shared platters.</p>
+          <button class="px-6 py-3 border border-[#D4A373] text-[#D4A373] uppercase tracking-widest text-xs rounded-full group-hover:bg-[#D4A373] group-hover:text-[#181613] transition-colors duration-300">
+            Discover the Vibe
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Taste of Callisto (Menu Preview) -->
+  <section id="taste" class="py-32 px-6 max-w-4xl mx-auto border-t border-[#2C2922]">
+    <div class="text-center mb-20">
+      <h2 class="text-4xl md:text-5xl font-serif text-[#D4A373] tracking-tight mb-4">Taste of Callisto</h2>
+      <p class="text-[#F4F0EB]/60 font-sans text-sm">A preview of our signature offerings</p>
+    </div>
+
+    <div class="flex flex-col">
+      <!-- Item 1 -->
+      <div class="flex items-center py-8 border-b border-[#3A362D] group cursor-pointer menu-trigger" data-menu="indoor">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=200" alt="Pizzas" class="w-20 h-20 rounded-lg object-cover mr-8 shadow-md">
+        <div class="flex-1">
+          <h4 class="text-lg text-[#F4F0EB] font-sans uppercase tracking-[0.2em] font-semibold mb-2 group-hover:text-[#D4A373] transition-colors">Signature Pizzas</h4>
+          <p class="text-[#F4F0EB]/50 font-sans text-sm">Authentic crusts, premium toppings</p>
+        </div>
+        <div class="text-[#D4A373] opacity-0 group-hover:opacity-100 transition-opacity translate-x-[-10px] group-hover:translate-x-0 duration-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="flex items-center py-8 border-b border-[#3A362D] group cursor-pointer menu-trigger" data-menu="indoor">
+        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&q=80&w=200" alt="Pastas" class="w-20 h-20 rounded-lg object-cover mr-8 shadow-md">
+        <div class="flex-1">
+          <h4 class="text-lg text-[#F4F0EB] font-sans uppercase tracking-[0.2em] font-semibold mb-2 group-hover:text-[#D4A373] transition-colors">Artisan Pastas</h4>
+          <p class="text-[#F4F0EB]/50 font-sans text-sm">Rich, creamy, and oven-baked delights</p>
+        </div>
+        <div class="text-[#D4A373] opacity-0 group-hover:opacity-100 transition-opacity translate-x-[-10px] group-hover:translate-x-0 duration-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="flex items-center py-8 border-b border-[#3A362D] group cursor-pointer menu-trigger" data-menu="rooftop">
+        <img src="https://images.unsplash.com/photo-1544025162-811114215f7a?auto=format&fit=crop&q=80&w=200" alt="Kebabs" class="w-20 h-20 rounded-lg object-cover mr-8 shadow-md">
+        <div class="flex-1">
+          <h4 class="text-lg text-[#F4F0EB] font-sans uppercase tracking-[0.2em] font-semibold mb-2 group-hover:text-[#D4A373] transition-colors">Indian & Kebabs</h4>
+          <p class="text-[#F4F0EB]/50 font-sans text-sm">Spiced perfection from the tandoor</p>
+        </div>
+        <div class="text-[#D4A373] opacity-0 group-hover:opacity-100 transition-opacity translate-x-[-10px] group-hover:translate-x-0 duration-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="flex items-center py-8 border-b border-[#3A362D] group cursor-pointer menu-trigger" data-menu="rooftop">
+        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=200" alt="Drinks" class="w-20 h-20 rounded-lg object-cover mr-8 shadow-md">
+        <div class="flex-1">
+          <h4 class="text-lg text-[#F4F0EB] font-sans uppercase tracking-[0.2em] font-semibold mb-2 group-hover:text-[#D4A373] transition-colors">Signature Drinks</h4>
+          <p class="text-[#F4F0EB]/50 font-sans text-sm">Refreshing chillers and shakes</p>
+        </div>
+        <div class="text-[#D4A373] opacity-0 group-hover:opacity-100 transition-opacity translate-x-[-10px] group-hover:translate-x-0 duration-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+    
+    <div class="mt-12 text-center">
+      <button class="menu-trigger px-8 py-4 bg-transparent border border-[#D4A373] text-[#D4A373] text-sm font-semibold tracking-widest uppercase rounded-full hover:bg-[#D4A373] hover:text-[#181613] transition-colors duration-300" data-menu="indoor">
+        View Full Menu
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#181613] py-20 px-6 pb-32 border-t border-[#2C2922] relative z-10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+      <div class="text-center md:text-left">
+        <h4 class="text-2xl font-serif text-[#D4A373] mb-6">Callisto.</h4>
+        <p class="text-[#F4F0EB]/60 text-sm mb-2 font-light">Rani Bazaar, Station Rd</p>
+        <p class="text-[#F4F0EB]/60 text-sm mb-2 font-light">Rajshahi, Bangladesh</p>
+        <p class="text-[#F4F0EB]/60 text-sm font-light">+880 1316-274754</p>
+      </div>
+      <div class="text-center md:text-right">
+        <p class="text-[#F4F0EB]/40 text-xs uppercase tracking-[0.2em] font-sans">&copy; 2026 Callisto. Luxury Edition.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Widgets -->
+
+  <!-- Bottom Left: Contact Hub (Green circular button) -->
+  <button id="fab-order" class="fixed bottom-8 left-8 z-[60] bg-[#25D366] text-white p-4 rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform duration-300 flex items-center justify-center">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </button>
+
+  <!-- Bottom Right: Reservation Pill -->
+  <!-- Note: reusing the #reserve-cta ID or just binding the modal. In JS, `reserveCta` was bound via id. However, the hero also uses `reserve-cta`. We will use class `reserve-trigger` and update main.js if needed. BUT instructions say "DO NOT delete any existing JavaScript logic". So JS expects `id="reserve-cta"`. Wait, `document.getElementById('reserve-cta')` only binds the FIRST element with that ID. If we have two, the second one fails. In the original `index.html`, there was only one `id="reserve-cta"` in the Hero. If we add a new FAB for reservation, how to trigger it without touching JS? Let me use inline `onclick="document.getElementById('reservation-modal').classList.remove('hidden'); document.body.style.overflow='hidden';"` or since the user explicitly says "Keep this wired to the reservation modal", I will use `id="fab-reservation"` and maybe I have to touch JS slightly to bind it? No, I can't touch JS. I can add the onclick in HTML! -->
+  <button onclick="document.getElementById('reservation-modal').classList.remove('hidden'); document.body.style.overflow='hidden';" class="fixed bottom-8 right-8 z-[60] bg-[#D4A373] text-[#181613] font-semibold uppercase tracking-widest text-xs px-6 py-4 rounded-full shadow-[0_4px_20px_rgba(212,163,115,0.4)] hover:bg-white transition-colors duration-300 flex items-center gap-3">
+    <span>Reservation</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+  </button>
+
+  <!-- Cart Modal UI -->
+  <div id="cart-modal" class="fixed inset-0 z-[100] flex justify-end drawer-overlay hidden">
+    <div class="absolute inset-0 bg-[#181613]/90 backdrop-blur-md cart-modal-backdrop"></div>
+    
+    <div class="relative w-full max-w-md h-full bg-[#181613] border-l border-[#2C2922] shadow-2xl drawer-content flex flex-col" id="cart-drawer-content">
+      <div class="flex items-center justify-between p-6 border-b border-[#2C2922] shrink-0">
+        <h3 class="text-2xl text-[#D4A373] font-serif tracking-tight">Your Order</h3>
+        <button id="cart-close" class="text-[#F4F0EB]/60 hover:text-[#D4A373] transition-colors p-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <!-- Cart Items list -->
+      <div class="flex-1 overflow-y-auto p-6 no-scrollbar" id="cart-items-container">
+        <!-- JS populated cart items -->
+        <div class="text-center text-[#F4F0EB]/60 mt-10" id="empty-cart-msg">Your cart is empty.</div>
+      </div>
+
+      <!-- Checkout Section -->
+      <div class="p-6 border-t border-[#2C2922] shrink-0">
+        <div class="flex justify-between items-center mb-6">
+          <span class="text-[#F4F0EB] font-sans tracking-widest uppercase text-sm">Total</span>
+          <span id="cart-total" class="text-2xl text-[#D4A373] font-serif">0 tk</span>
+        </div>
+
+        <div class="flex flex-col gap-4 mb-6">
+          <input type="text" id="cart-name" placeholder="Full Name" class="w-full bg-[#2C2922] border border-[#3A362D] rounded-lg text-[#F4F0EB] text-sm px-4 py-3 focus:outline-none focus:border-[#D4A373] transition-colors">
+          <input type="tel" id="cart-phone" placeholder="Phone Number (11 digits)" class="w-full bg-[#2C2922] border border-[#3A362D] rounded-lg text-[#F4F0EB] text-sm px-4 py-3 focus:outline-none focus:border-[#D4A373] transition-colors">
+          <textarea id="cart-address" placeholder="Delivery Address..." class="w-full bg-[#2C2922] border border-[#3A362D] rounded-lg text-[#F4F0EB] text-sm px-4 py-3 focus:outline-none focus:border-[#D4A373] transition-colors resize-none h-20"></textarea>
+          <div id="cart-error" class="text-red-500 text-xs hidden"></div>
+        </div>
+
+        <button id="cart-checkout-btn" class="w-full bg-[#D4A373] rounded-full text-[#181613] font-semibold tracking-[0.2em] uppercase text-sm py-4 hover:bg-white transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+          Place Order via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Drawer Overlay (Full Screen) -->
+  <div id="menu-drawer-overlay" class="fixed inset-0 z-[80] modal-overlay hidden">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-[#181613]/95 backdrop-blur-xl drawer-backdrop"></div>
+    
+    <!-- Drawer Panel -->
+    <div class="absolute inset-0 w-full h-full modal-content flex flex-col pt-10">
+      
+      <!-- Close Button -->
+      <button id="drawer-close" class="absolute top-8 right-8 z-50 text-[#F4F0EB]/60 hover:text-[#D4A373] transition-colors p-3 bg-[#2C2922] rounded-full border border-[#3A362D]">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <!-- Tab Switcher -->
+      <div class="flex justify-center items-center gap-4 md:gap-10 border-b border-[#2C2922] pb-6 shrink-0 relative z-40 px-4 mt-8 md:mt-4">
+        <button class="menu-tab-btn text-lg md:text-2xl font-serif text-[#F4F0EB]/40 hover:text-[#F4F0EB] transition-colors tracking-wide px-4 py-2" data-target="indoor">The Lounge</button>
+        <div class="w-px h-8 bg-[#2C2922]"></div>
+        <button class="menu-tab-btn text-lg md:text-2xl font-serif text-[#F4F0EB]/40 hover:text-[#F4F0EB] transition-colors tracking-wide px-4 py-2" data-target="rooftop">SkySail Rooftop</button>
+      </div>
+
+      <!-- Drawer Content -->
+      <div class="flex-1 overflow-y-auto p-6 md:p-12 no-scrollbar">
+        <div class="max-w-7xl mx-auto" id="drawer-list">
+          <!-- JS Populated Menu Items -->
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Contact Hub Modal Overlay -->
+  <div id="contact-modal" class="fixed inset-0 z-[70] flex items-center justify-center p-4 modal-overlay hidden">
+    <div class="absolute inset-0 bg-[#181613]/80 backdrop-blur-md modal-backdrop"></div>
+    
+    <div class="relative w-full max-w-sm p-10 rounded-[2rem] bg-[#2C2922] shadow-2xl modal-content border border-[#3A362D]">
+      <button id="modal-close" class="absolute top-6 right-6 text-[#F4F0EB]/60 hover:text-[#D4A373] transition-colors bg-[#181613] p-2 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="mb-10 text-center">
+        <h3 class="text-2xl text-[#D4A373] mb-2 font-serif">Connect</h3>
+        <p class="text-[#F4F0EB]/60 text-sm font-sans">Select an option to proceed.</p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <!-- WhatsApp -->
+        <a href="https://api.whatsapp.com/send?phone=8801316274754" target="_blank" class="flex items-center justify-between p-4 bg-[#181613] rounded-xl border border-[#3A362D] hover:border-[#D4A373] group transition-colors">
+          <div class="flex items-center gap-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" class="text-[#F4F0EB]/60 group-hover:text-[#25D366] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="text-sm font-sans text-[#F4F0EB] group-hover:text-[#D4A373] transition-colors">WhatsApp</span>
+          </div>
+        </a>
+        <!-- Foodpanda -->
+        <a href="https://www.foodpanda.com.bd/restaurant/eweb/callisto" target="_blank" class="flex items-center justify-between p-4 bg-[#181613] rounded-xl border border-[#3A362D] hover:border-[#D4A373] group transition-colors">
+          <div class="flex items-center gap-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" class="text-[#F4F0EB]/60 group-hover:text-[#D70F64] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l1.5-2.9A2 2 0 0 1 9.3 10h5.4a2 2 0 0 1 1.8 1.1L18 14"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M22 9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4Z"/><path d="M12 10v4"/></svg>
+            <span class="text-sm font-sans text-[#F4F0EB] group-hover:text-[#D4A373] transition-colors">Foodpanda</span>
+          </div>
+        </a>
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/callisto.raj/" target="_blank" class="flex items-center justify-between p-4 bg-[#181613] rounded-xl border border-[#3A362D] hover:border-[#D4A373] group transition-colors">
+          <div class="flex items-center gap-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" class="text-[#F4F0EB]/60 group-hover:text-[#1877F2] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            <span class="text-sm font-sans text-[#F4F0EB] group-hover:text-[#D4A373] transition-colors">Facebook</span>
+          </div>
+        </a>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/callisto_rajshahi/?hl=en" target="_blank" class="flex items-center justify-between p-4 bg-[#181613] rounded-xl border border-[#3A362D] hover:border-[#D4A373] group transition-colors">
+          <div class="flex items-center gap-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" class="text-[#F4F0EB]/60 group-hover:text-[#E4405F] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            <span class="text-sm font-sans text-[#F4F0EB] group-hover:text-[#D4A373] transition-colors">Instagram</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reservation Modal -->
+  <div id="reservation-modal" class="fixed inset-0 z-[90] flex items-center justify-center p-4 modal-overlay hidden">
+    <div class="absolute inset-0 bg-[#181613]/90 backdrop-blur-md res-modal-backdrop"></div>
+    
+    <div class="relative w-full max-w-lg p-10 rounded-[2rem] shadow-2xl modal-content bg-[#2C2922] border border-[#3A362D]">
+      <button id="res-modal-close" onclick="document.getElementById('reservation-modal').classList.add('hidden'); document.body.style.overflow='';" class="absolute top-6 right-6 text-[#F4F0EB]/60 hover:text-[#D4A373] transition-colors bg-[#181613] p-2 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="mb-8 text-center">
+        <h3 class="text-3xl text-[#D4A373] mb-2 font-serif">Reserve Your Experience</h3>
+        <p class="text-[#F4F0EB]/60 text-sm font-sans">Complete the details below to finalize your booking.</p>
+      </div>
+
+      <form id="reservation-form" class="flex flex-col gap-5">
+        <div>
+          <label class="block text-[#F4F0EB]/60 text-xs tracking-widest uppercase mb-2">Select Venue</label>
+          <select id="res-venue" required class="w-full bg-[#181613] border border-[#3A362D] rounded-lg text-[#F4F0EB] text-sm px-4 py-3 focus:outline-none focus:border-[#D4A373] transition-colors appearance-none">
+            <option value="The Lounge">The Lounge</option>
+            <option value="SkySail Rooftop">SkySail Rooftop</option>
+          </select>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-5">
+          <div>
+            <label class="block text-[#F4F0EB]/60 text-xs tracking-widest uppercase mb-2">Date</label>
+            <input type="date" id="res-date" required class="w-full bg-[#181613] border border-[#3A362D] rounded-lg text-[#F4F0EB] text-sm px-4 py-3 focus:outline-none focus:border-[#D4A373] transition-colors" style="color-scheme: dark;">
+          </div>
+          <div>
+            <label class="block text-[#F4F0EB]/60 text-xs tracking-widest uppercase mb-2">Time</label>
+            <input type="time" id="res-time" required class="w-full bg-[#181613] border border-[#3A362D] rounded-lg text-[#F4F0EB] text-sm px-4 py-3 focus:outline-none focus:border-[#D4A373] transition-colors" style="color-scheme: dark;">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[#F4F0EB]/60 text-xs tracking-widest uppercase mb-2">Number of Guests</label>
+          <input type="number" id="res-guests" min="1" max="20" required class="w-full bg-[#181613] border border-[#3A362D] rounded-lg text-[#F4F0EB] text-sm px-4 py-3 focus:outline-none focus:border-[#D4A373] transition-colors" placeholder="e.g., 2">
+        </div>
+
+        <button type="submit" class="mt-4 w-full bg-[#D4A373] rounded-full text-[#181613] font-semibold tracking-widest uppercase text-sm py-4 hover:bg-white transition-colors duration-300">
+          Confirm via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

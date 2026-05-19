@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Us | Callisto</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body data-barba="wrapper">
+  
+  <div class="custom-cursor"></div>
+  <div class="custom-cursor-follower"></div>
+  <div class="fixed inset-0 z-[9999] pointer-events-none opacity-[0.03] mix-blend-overlay noise-bg"></div>
+
+  <nav class="fixed top-0 w-full z-50 transition-transform duration-300 glass-nav py-4">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <a href="/index.html" class="text-2xl font-serif font-bold text-amber-500 tracking-wider hover-target">Callisto</a>
+      <ul class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-medium">
+        <li><a href="/index.html" class="hover:text-amber-500 transition-colors hover-target">Home</a></li>
+        <li><a href="/vibe.html" class="hover:text-amber-500 transition-colors hover-target">The Vibe</a></li>
+        <li><a href="/menu.html" class="hover:text-amber-500 transition-colors hover-target">Menu</a></li>
+        <li><a href="/contact.html" class="text-amber-500 transition-colors hover-target">Contact</a></li>
+      </ul>
+      <button id="mobile-menu-btn" class="md:hidden text-white/80 hover:text-amber-500 transition-colors p-2 z-50">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 z-[110] bg-zinc-950/98 backdrop-blur-xl flex flex-col items-center justify-center translate-x-full transition-transform duration-500 md:hidden">
+    <button id="mobile-menu-close" class="absolute top-6 right-8 text-white/60 hover:text-amber-500 transition-colors p-2 bg-zinc-900 rounded-full border border-zinc-800">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <ul class="flex flex-col space-y-10 text-xl uppercase tracking-widest font-medium text-center text-white">
+      <li><a href="/index.html" class="hover:text-amber-500 transition-colors">Home</a></li>
+      <li><a href="/vibe.html" class="hover:text-amber-500 transition-colors">The Vibe</a></li>
+      <li><a href="/menu.html" class="hover:text-amber-500 transition-colors">Menu</a></li>
+      <li><a href="/contact.html" class="text-amber-500 transition-colors">Contact</a></li>
+    </ul>
+  </div>
+
+  <main data-barba="container" data-barba-namespace="contact" class="min-h-screen bg-zinc-950 pt-32 pb-24 px-6">
+    
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h1 class="text-3xl sm:text-4xl md:text-6xl font-serif text-white mb-4">Find Us</h1>
+        <p class="text-zinc-400">Join us at Rajshahi's most exquisite dining destination.</p>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-16">
+        
+        <!-- Contact Info & Form -->
+        <div class="w-full lg:w-1/2">
+          <div class="mb-12">
+            <h2 class="text-2xl font-serif text-amber-500 mb-6">Reservation Inquiry</h2>
+            <p class="text-zinc-400 mb-8 leading-relaxed">
+              Experience the dual atmospheres of Callisto. Fill out the form below to inquire about table availability, and our team will get back to you shortly.
+            </p>
+
+            <form class="space-y-6">
+              <div class="relative z-0 w-full mb-6 group">
+                <input type="text" name="name" id="name" class="block py-2.5 px-0 w-full text-base text-white bg-transparent border-0 border-b-2 border-white/20 appearance-none focus:outline-none focus:ring-0 focus:border-amber-500 peer hover-target" placeholder=" " required />
+                <label for="name" class="peer-focus:font-medium absolute text-sm text-zinc-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-amber-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Full Name</label>
+              </div>
+
+              <div class="relative z-0 w-full mb-6 group">
+                <input type="tel" name="phone" id="phone" class="block py-2.5 px-0 w-full text-base text-white bg-transparent border-0 border-b-2 border-white/20 appearance-none focus:outline-none focus:ring-0 focus:border-amber-500 peer hover-target" placeholder=" " required />
+                <label for="phone" class="peer-focus:font-medium absolute text-sm text-zinc-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-amber-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Phone Number</label>
+              </div>
+
+              <div class="grid md:grid-cols-2 md:gap-6">
+                <div class="relative z-0 w-full mb-6 group">
+                  <input type="date" name="date" id="date" class="block py-2.5 px-0 w-full text-base text-white bg-transparent border-0 border-b-2 border-white/20 appearance-none focus:outline-none focus:ring-0 focus:border-amber-500 peer hover-target" placeholder=" " required />
+                  <label for="date" class="peer-focus:font-medium absolute text-sm text-zinc-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-amber-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Date</label>
+                </div>
+                <div class="relative z-0 w-full mb-6 group">
+                  <input type="number" name="guests" id="guests" class="block py-2.5 px-0 w-full text-base text-white bg-transparent border-0 border-b-2 border-white/20 appearance-none focus:outline-none focus:ring-0 focus:border-amber-500 peer hover-target" placeholder=" " required min="1" />
+                  <label for="guests" class="peer-focus:font-medium absolute text-sm text-zinc-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-amber-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Number of Guests</label>
+                </div>
+              </div>
+
+              <button type="submit" class="text-black bg-amber-500 hover:bg-amber-400 font-medium tracking-widest uppercase text-sm w-full sm:w-auto px-8 py-4 text-center transition-colors hover-target mt-4">
+                Submit Inquiry
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Details & Map -->
+        <div class="w-full lg:w-1/2 flex flex-col justify-between">
+          <div class="space-y-8 mb-12">
+            <div>
+              <h3 class="text-sm uppercase tracking-widest text-zinc-500 mb-2">Location</h3>
+              <p class="text-xl text-white font-serif">Rani Bazaar, Station Rd<br/>Rajshahi, Bangladesh</p>
+            </div>
+            <div>
+              <h3 class="text-sm uppercase tracking-widest text-zinc-500 mb-2">Contact</h3>
+              <p class="text-xl text-amber-500 font-serif">+880 1316-274754</p>
+            </div>
+            <div>
+              <h3 class="text-sm uppercase tracking-widest text-zinc-500 mb-2">Hours</h3>
+              <p class="text-lg text-white">Everyday: 11:00 AM - 11:00 PM</p>
+            </div>
+          </div>
+
+          <!-- Embedded Map -->
+          <div class="w-full h-64 md:h-80 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-500 border border-white/10 rounded-sm overflow-hidden hover-target">
+            <!-- Using a generic Rajshahi iframe for demonstration -->
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d116347.1652077977!2d88.52847957790352!3d24.36709848243403!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fbefd0a55ea957%3A0x2f9cac3357d62617!2sRajshahi%2C%20Bangladesh!5e0!3m2!1sen!2sus!4v1713000000000!5m2!1sen!2sus" 
+              width="100%" 
+              height="100%" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
